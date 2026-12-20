@@ -1,5 +1,15 @@
 # 外刊阅读 · Economist Reading
 
+## 加入「AI主题外刊阅读」微信群
+
+微信扫码进群，一起读 AI 外刊、分享好词好句。手机上可保存图片，再用微信扫一扫从相册识别。
+
+<img src="./assets/wechat-group.webp" alt="AI主题外刊阅读微信群二维码" width="300">
+
+群二维码有效期至 **2026 年 12 月 26 日**。
+
+[在线浏览外刊单词卡片](https://itpromiseland.github.io/economist-reading/)
+
 ## 外刊单词卡片
 
 点击词条查看 PNG 原图。以下为个人学习用的 AI 生成词卡，例句为原创。部分原图沿用阅读时遇到的词形。
