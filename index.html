@@ -12,8 +12,24 @@ main{flex:1;min-width:0;overflow:auto;padding:14px}
 img{display:block;margin:auto;max-width:100%;max-height:100%;cursor:zoom-in;box-shadow:0 3px 16px #3128191a}
 main.zoom img{max-height:none;cursor:zoom-out}
 @media(max-width:700px){nav{width:29%;padding:4px 0}a{font-size:clamp(13px,3.6vw,18px);padding:11px 5%;overflow-wrap:anywhere;border-width:3px}main{padding:5px}img{width:100%}main.zoom{position:fixed;inset:0;background:#edece8;z-index:1}}
+[hidden]{display:none!important}
+nav>a:first-child{font:600 17px/1.6 system-ui;position:sticky;top:0;background-color:#fffdf8;border-bottom:1px solid #ded9d0;margin-bottom:8px}
+nav>a:first-child[aria-current]{background:#fceae5}
+main:has(article:not([hidden])){background:#f8f5ed}
+article{max-width:740px;margin:clamp(22px,7vh,90px) auto;padding:0 5%;font:17px/1.85 system-ui}
+article small{font:700 12px/1.6 Arial;letter-spacing:.13em;background:#db2418;color:white;padding:6px 10px}
+h1{font:700 clamp(24px,4vw,54px)/1.25 Georgia,'Songti SC',serif;margin:28px 0 14px}
+article p{margin:10px 0 24px;color:#49453e}
+aside{padding:20px 0;border-block:1px solid #c8c1b4;margin:30px 0}
+aside strong{font:italic bold 30px Georgia;color:#bd2418}
+aside p{margin:8px 0 0}
+article a{display:inline-block;padding:10px 18px;background:#20201e;color:white;font:600 16px system-ui;border:0}
+article a:hover{background:#c62319}
+section{margin-top:32px}
+section img{width:180px;max-height:none;margin:12px 0;box-shadow:none;cursor:auto}
+@media(max-width:700px){nav>a:first-child{font-size:14px}article{font-size:15px}article small{font-size:10px;letter-spacing:.06em}aside strong{font-size:23px}}
 </style>
-<nav aria-label="单词">
+<nav aria-label="单词"><a href="#intro">项目介绍</a>
 <a href="#all-but">all but</a>
 <a href="#bandit">bandit</a>
 <a href="#in-vogue">be in vogue</a>
@@ -43,9 +59,22 @@ main.zoom img{max-height:none;cursor:zoom-out}
 <a href="#vitriol">vitriol</a>
 <a href="#whine">whine</a>
 </nav>
-<main><img alt="" tabindex="0" role="button" aria-label="放大或还原词卡"></main>
+<main><img id="card" hidden alt="" tabindex="0" role="button" aria-label="放大或还原词卡">
+<article>
+<small>EDITORIAL VOCABULARY</small>
+<h1>外刊单词卡片</h1>
+<p>读外刊时，有些词明明认识，放进句子里却读不通。这里收集了阅读中遇到的单词和短语，用插画、词源和双语例句，帮你记住它们在文章里的意思。</p>
+<aside><strong>all but</strong><p>The deal is <b>all but</b> done.<br>这笔交易几乎谈成了。</p><p><b>All but</b> two agreed.<br>除了两个人，其余人都同意了。</p></aside>
+<p>从左侧任选一个词，点击卡片可放大。用键盘 ↑ ↓ 也能切换词条。</p>
+<a href="#all-but">从 all but 开始 →</a>
+<section hidden><b>加入外刊阅读群</b><img alt="外刊阅读群入群二维码">扫码进群，一起分享外刊里的好词好句。</section>
+</article></main>
 <script>
-const links=[...document.links],main=document.querySelector('main'),img=document.querySelector('img');
+const links=[...document.querySelectorAll("nav a")],main=document.querySelector('main'),img=document.querySelector('img');
+const intro=document.querySelector('article'),qr=intro.querySelector('img');
+qr.onload=()=>qr.parentElement.hidden=false;
+const groupQR='';
+if(groupQR)qr.src=groupQR;
 function show(){
  const link=links.find(a=>a.hash===location.hash)||links[0];
  links.forEach(a=>a.removeAttribute('aria-current'));
@@ -53,11 +82,13 @@ function show(){
  link.scrollIntoView({block:'nearest'});
  main.classList.remove('zoom');
  main.scrollTop=0;
+ intro.hidden=link!==links[0];img.hidden=!intro.hidden;
+ if(!intro.hidden){document.title='外刊单词卡片 · 项目介绍';return;}
  img.src='vocabulary-cards/'+link.hash.slice(1)+'.png';
  img.alt=link.textContent;
  document.title=img.alt+' · 外刊单词卡片';
 }
-main.onclick=()=>main.classList.toggle('zoom');
+main.onclick=()=>{if(intro.hidden)main.classList.toggle('zoom')};
 onhashchange=show;
 onkeydown=e=>{
  if(e.key==='Escape')main.classList.remove('zoom');
