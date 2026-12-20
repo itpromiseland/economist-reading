@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外刊单词卡片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:flex;height:100vh;height:100dvh;background:#edece8;color:#201f1b}
+nav{width:clamp(200px,21vw,310px);overflow:auto;background:#fffdf8;border-right:1px solid #ddd9cf;padding:12px 0;scrollbar-width:thin}
+a{display:block;color:inherit;font:21px/1.25 Georgia,serif;padding:10px 10%;text-decoration:none;border-left:4px solid transparent}
+a:hover{background:#f4f0e8}a[aria-current]{background:#fceae5;color:#b91910;border-color:#df2115;font-weight:bold}
+main{flex:1;min-width:0;overflow:auto;padding:14px}
+img{display:block;margin:auto;max-width:100%;max-height:100%;cursor:zoom-in;box-shadow:0 3px 16px #3128191a}
+main.zoom img{max-height:none;cursor:zoom-out}
+@media(max-width:700px){nav{width:29%;padding:4px 0}a{font-size:clamp(13px,3.6vw,18px);padding:11px 5%;overflow-wrap:anywhere;border-width:3px}main{padding:5px}img{width:100%}main.zoom{position:fixed;inset:0;background:#edece8;z-index:1}}
+</style>
+<nav aria-label="单词">
+<a href="#all-but">all but</a>
+<a href="#bandit">bandit</a>
+<a href="#in-vogue">be in vogue</a>
+<a href="#out-of-his-depth">be out of one’s depth</a>
+<a href="#drone">drone</a>
+<a href="#from-on-high">from on high</a>
+<a href="#hypocritical">hypocritical</a>
+<a href="#ire">ire</a>
+<a href="#jittery">jittery</a>
+<a href="#lunatic">lunatic</a>
+<a href="#lurid">lurid</a>
+<a href="#mantis">mantis</a>
+<a href="#manufacturing-snags">manufacturing snag</a>
+<a href="#nuptial">nuptial</a>
+<a href="#poignant">poignant</a>
+<a href="#potency">potency</a>
+<a href="#privation">privation</a>
+<a href="#rancor">rancor</a>
+<a href="#rive">rive</a>
+<a href="#rumour-monger">rumour-monger</a>
+<a href="#sanctum">sanctum</a>
+<a href="#snag">snag</a>
+<a href="#stalling-out">stall out</a>
+<a href="#to-the-tune-of">to the tune of</a>
+<a href="#transpire">transpire</a>
+<a href="#venom">venom</a>
+<a href="#vitriol">vitriol</a>
+<a href="#whine">whine</a>
+</nav>
+<main><img alt="" tabindex="0" role="button" aria-label="放大或还原词卡"></main>
+<script>
+const links=[...document.links],main=document.querySelector('main'),img=document.querySelector('img');
+function show(){
+ const link=links.find(a=>a.hash===location.hash)||links[0];
+ links.forEach(a=>a.removeAttribute('aria-current'));
+ link.setAttribute('aria-current','true');
+ link.scrollIntoView({block:'nearest'});
+ main.classList.remove('zoom');
+ main.scrollTop=0;
+ img.src='vocabulary-cards/'+link.hash.slice(1)+'.png';
+ img.alt=link.textContent;
+ document.title=img.alt+' · 外刊单词卡片';
+}
+main.onclick=()=>main.classList.toggle('zoom');
+onhashchange=show;
+onkeydown=e=>{
+ if(e.key==='Escape')main.classList.remove('zoom');
+ if(e.target===img&&e.key==='Enter')img.click();
+ if(['ArrowUp','ArrowDown'].includes(e.key)){
+ e.preventDefault();
+ const i=links.findIndex(a=>a.hasAttribute('aria-current'));
+ links[i+(e.key==='ArrowDown'?1:-1)]?.click();
+ }
+};
+show();
+</script></html>
