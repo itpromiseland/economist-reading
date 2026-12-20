@@ -28,15 +28,23 @@ article a:hover{background:#c62319}
 section{margin:26px 0;padding-top:20px;border-top:1px solid #c8c1b4}section b{font-size:20px}section div{color:#555;font-size:15px}
 section img{width: min(100%, 334px);max-height:none;margin:12px 0;box-shadow:none;cursor:auto}
 @media(max-width:700px){nav>a:first-child{font-size:14px}article{font-size:15px}article small{font-size:10px;letter-spacing:.06em}aside strong{font-size:23px}}
-#join{position:fixed;right:16px;top:12px;z-index:1;border:0;background:#c91c15;color:white;border-radius:6px;padding:12px 18px;font:600 16px system-ui;cursor:pointer;box-shadow:0 2px 6px #0002}
+header{position:fixed;right:16px;top:10px;z-index:2;display:flex;align-items:stretch;gap:10px}
+header a{display:flex;align-items:center;justify-content:center;background:#242424;color:white;border:0;border-radius:6px;padding:0 16px;min-height:42px;font:600 15px system-ui}
+header a:hover{background:#444}
+#join{border:0;background:#c91c15;color:white;border-radius:6px;padding:12px 18px;font:600 16px system-ui;cursor:pointer;box-shadow:0 2px 6px #0002}
 #join:hover{background:#a8110d}
-body:has(#join:not([hidden])) main:not(.zoom){margin-top:62px}
-body:has(main.zoom) #join{display:none}
+main:not(.zoom){margin-top:62px}
+body:has(main.zoom) header{display:none}
 dialog{width:min(390px,94vw);max-height:94dvh;padding:16px;border:none;border-radius:10px;text-align:center;background:#fffdf8}
 dialog::backdrop{background:#181714a8}
 dialog button{display:block;margin-left:auto;border:none;font:16px system-ui;background:transparent;cursor:pointer;padding:6px}
 dialog img{height:auto;width:min(100%,42dvh);margin:10px auto;box-shadow:none;cursor:auto}
-@media(max-width:700px){#join{right:2vw;top:8px;width:67vw;padding:10px 0;font-size:min(3.5vw,16px)}}
+@media(max-width:700px){
+header{right:2vw;top:6px;width:67vw;flex-direction:column;gap:4px}
+header a,#join{min-height:36px;font-size:min(3.5vw,16px);padding:6px 0}
+main:not(.zoom){margin-top:86px}
+body:has(#join[hidden]) main:not(.zoom){margin-top:46px}
+}
 </style>
 <nav aria-label="单词"><a href="#intro">项目介绍</a>
 <a href="#all-but">all but</a>
@@ -78,7 +86,8 @@ dialog img{height:auto;width:min(100%,42dvh);margin:10px auto;box-shadow:none;cu
 <a href="#all-but">从 all but 开始 →</a>
 <section hidden><b>加入「AI主题外刊阅读」微信群</b><div>微信扫码进群，交流 AI 外刊里的好词好句。手机上可长按保存图片，再用微信扫一扫从相册识别。</div><div>群二维码有效期至 2026 年 12 月 26 日。</div><img alt="AI主题外刊阅读微信群二维码"></section>
 </article></main>
-<button hidden id="join" aria-haspopup="dialog">加入「AI主题外刊阅读」微信群</button>
+<header><a href="https://github.com/itpromiseland/economist-reading" target="_blank" rel="noopener noreferrer" title="itpromiseland/economist-reading">GitHub 仓库 ↗</a>
+<button hidden id="join" aria-haspopup="dialog">加入「AI主题外刊阅读」微信群</button></header>
 <dialog aria-label="加入AI主题外刊阅读微信群"><button type="button">关闭 ×</button><b>微信扫码加入阅读群</b><div></div><small>手机上可长按保存，再用微信扫一扫识别。</small></dialog>
 <script>
 const links=[...document.querySelectorAll("nav a")],main=document.querySelector('main'),img=document.querySelector('img');
